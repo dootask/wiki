@@ -2,8 +2,8 @@ name:
   en: Wiki & Help Center
   zh: 团队知识库与帮助中心
 description:
-  en: Enterprise team wiki & public help center (Notion / GitBook / Confluence alternative) with multi-space permissions, infinite document trees, slash-command Markdown editor, templates, version diff & rollback, freshness review alerts, SQLite full-text search, read acknowledgements, and embeddable public help center with visitor feedback.
-  zh: 企业级团队知识库与对外帮助中心（对标 Notion / GitBook / Confluence），支持多知识空间细粒度权限、无限级树形文档目录、斜杠命令与粘贴截图 Markdown 编辑器、内置模板库、版本历史行级 Diff 回滚、保鲜期复核提醒、全文高亮检索、必读签收与评论、一键转任务，以及免登录对外帮助中心与官网 iframe 嵌入及访客反馈闭环。
+  en: Structured team wiki and public help center with nested docs, version diffs, full-text search, and feedback.
+  zh: 团队知识库与对外帮助中心，支持树形文档、版本对比、全文检索与分享。
 author: kuaifan
 website: https://www.dootask.com/
 github: https://github.com/dootask/wiki

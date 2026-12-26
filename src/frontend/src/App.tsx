@@ -567,7 +567,7 @@ function InternalWikiApp() {
               <Menu className="w-4 h-4" />
             </button>
           )}
-          <div className="w-7 h-7 rounded-lg bg-[#84c56a] flex items-center justify-center text-white shrink-0 shadow-xs">
+          <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white shrink-0 shadow-xs" style={{ backgroundColor: '#6E6AE8' }}>
             <BookOpen className="w-4 h-4" />
           </div>
           <span className="text-[15px] font-semibold tracking-tight whitespace-nowrap">

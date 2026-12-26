@@ -1,11 +1,38 @@
-# DooTask Wiki & Help Center (`wiki`)
+# Team Wiki & Help Center
 
-Enterprise team wiki and external public help center plugin for DooTask v2 (comparable to Notion, GitBook, and Confluence).
+Centralize internal SOPs, playbooks, and product docs—and publish selected spaces as a clean external help center.
 
-## Highlights
+<!-- github-only-start -->
+![Team Wiki & Help Center Preview](docs/preview.png)
+<!-- github-only-end -->
 
-- **Multi-Space & Fine-Grained Permissions**: Organize documentation by spaces (`all_write`, `all_read`, or `restricted` to selected DooTask users & departments). Toggle any space as a login-free **Public Help Center** (`/p/:spaceSlug` & `/p/:spaceSlug/:docSlug`) with transparent `?embed=1&hideHeader=1&theme=dark` iframe support.
-- **Infinite Document Tree & Rich Markdown Experience**: Collapsible parent-child hierarchy, reparenting, ordering, Edit / Split Preview / Read modes, `/` slash command menu (headings, tables, task checklists, info/tip/warning/danger callouts, code blocks, dividers), `Ctrl+V` clipboard screenshot auto-upload, floating TOC outline, Prev/Next navigation, and 5 built-in templates (SOP, Meeting Notes, API Spec, Onboarding, Postmortem).
-- **Lifecycle, Freshness Review & Version Diff Rollback**: `draft` / `published` / `needs_review` workflow, configurable review cycles (30/90/180/365 days or custom due date) to prevent stale docs, automatic version snapshots with red/green line-level Diff viewer and one-click rollback.
-- **Full-Text Search, Collaboration & Visitor Feedback Loop**: SQLite full-text search with permission isolation and keyword highlighting, mandatory read acknowledgements, threaded comments, one-click DooTask task creation, Markdown export & print view, plus public help center helpfulness voting that feeds directly into the internal Health & Feedback dashboard with `.xlsx` reporting.
-- **Ultra-Lightweight Native Stack**: 100% MoonBit 1.0 Native single binary + SQLite WAL + React 19 Vite SPA + pre-compressed `.br` / `.gz` static delivery (`<= 35 MB` distroless image).
+## Key Features
+
+- **Multi-Space Nested Docs**: Organize knowledge into spaces with multi-level page trees and clean navigation.
+- **Rich Editing & Version Diff**: Edit cleanly with automatic snapshots, side-by-side version comparison, and one-click restore.
+- **Instant Full-Text Search**: Find titles and body snippets across spaces in seconds.
+- **Public Help Center**: Publish any space as a login-free customer help center or embed it directly inside your product.
+- **Doc Health & Reader Feedback**: Track helpfulness votes, reader comments, and stale pages that need updates.
+
+## Ideal For
+
+- Engineering & Product: technical specs, runbooks, and release playbooks
+- Support & Success: public customer help centers and FAQs to deflect repetitive tickets
+- Company-Wide: employee handbooks, SOPs, and onboarding guides
+
+## Quick Start
+
+1. Create a Space, set internal or public visibility, and assign editors.
+2. Write nested pages and review changes anytime with version history and diffing.
+3. Share or embed public help centers and monitor reader feedback in Health & Feedback.
+
+<!-- github-only-start -->
+---
+
+## About DooTask
+
+This plugin is built for **[DooTask](https://github.com/kuaifan/dootask)**, an open-source project collaboration and team messaging platform. Install it with one click from the DooTask App Store.
+
+- Main Repository: [https://github.com/kuaifan/dootask](https://github.com/kuaifan/dootask)
+- Website: [https://www.dootask.com](https://www.dootask.com)
+<!-- github-only-end -->
