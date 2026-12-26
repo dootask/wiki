@@ -23,7 +23,7 @@
   --canvas: #f2f3f5;
   --block: #ffffff;
   --block-2: #f7f8fa;
-  --block-hover: #f0f1f4;
+  --block-hover: #f7f8fa;
   --segment: #ffffff;
   --surface: #ffffff;
   --overlay: #ffffff;
@@ -621,7 +621,28 @@
     display: block;
   }
 
+  /* 独立悬浮白卡片悬停：保持纯白底色 var(--block) 不变，以轻盈阴影 + 柔和品牌描边提供反馈，杜绝撞色融进 #F2F3F5 画布 */
+  .card-hover {
+    transition:
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
   @media (hover: hover) {
+    .card-hover:hover {
+      background-color: var(--block);
+      border-color: color-mix(in srgb, var(--brand) 38%, transparent);
+      box-shadow:
+        0 4px 14px rgba(15, 23, 42, 0.06),
+        0 0 0 1px color-mix(in srgb, var(--brand) 35%, transparent);
+    }
+    .dark .card-hover:hover {
+      background-color: var(--block);
+      border-color: color-mix(in srgb, var(--brand) 48%, transparent);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.36),
+        0 0 0 1px color-mix(in srgb, var(--brand) 45%, transparent);
+    }
     .wiki-input:hover:not(:focus),
     .wiki-textarea:hover:not(:focus) {
       border-color: var(--input-border-hover);

@@ -219,7 +219,7 @@ export default function HealthFeedbackView({
         <>
           {/* KPI Grid */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="rounded-2xl bg-[var(--block)] p-4 space-y-1">
+            <div className="rounded-2xl bg-[var(--block)] p-4 space-y-1 border border-[var(--separator)] card-hover">
               <div className="text-xs text-[var(--text-3)]">已发布 / 文档总数</div>
               <div className="text-2xl font-bold">
                 {data.summary.publishedDocs}
@@ -232,7 +232,7 @@ export default function HealthFeedbackView({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[var(--block)] p-4 space-y-1">
+            <div className="rounded-2xl bg-[var(--block)] p-4 space-y-1 border border-[var(--separator)] card-hover">
               <div className="text-xs text-[var(--text-3)]">建议复核（保鲜告警）</div>
               <div
                 className={`text-2xl font-bold ${
@@ -250,7 +250,7 @@ export default function HealthFeedbackView({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[var(--block)] p-4 space-y-1">
+            <div className="rounded-2xl bg-[var(--block)] p-4 space-y-1 border border-[var(--separator)] card-hover">
               <div className="text-xs text-[var(--text-3)]">公开站帮助满意度</div>
               <div className="text-2xl font-bold text-[var(--primary-text)]">
                 {Math.round(data.summary.helpfulRate)}%
@@ -261,7 +261,7 @@ export default function HealthFeedbackView({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[var(--block)] p-4 space-y-1">
+            <div className="rounded-2xl bg-[var(--block)] p-4 space-y-1 border border-[var(--separator)] card-hover">
               <div className="text-xs text-[var(--text-3)]">待跟进负向反馈</div>
               <div
                 className={`text-2xl font-bold ${

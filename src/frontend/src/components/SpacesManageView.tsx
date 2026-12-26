@@ -70,7 +70,7 @@ export function SpacesManageView({
         {spaces.map((sp) => (
           <div
             key={sp.id}
-            className="rounded-2xl bg-[var(--block)] p-5 flex flex-col justify-between gap-4 hover:shadow-sm transition-shadow border border-[var(--separator)]"
+            className="rounded-2xl bg-[var(--block)] p-5 flex flex-col justify-between gap-4 border border-[var(--separator)] card-hover"
           >
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-3">
