@@ -5,7 +5,9 @@ import {
   ClipboardPlus,
   Download,
   ExternalLink,
+  Globe,
   Loader2,
+  Lock,
   ThumbsDown,
   ThumbsUp,
 } from 'lucide-react'
@@ -182,7 +184,12 @@ export default function HealthFeedbackView({
               onValueChange={onSelectSpace}
               options={spaces.map((sp) => ({
                 value: sp.id,
-                label: `${sp.isPublic ? '🌐 ' : ''}${sp.name}`,
+                label: sp.name,
+                icon: sp.isPublic ? (
+                  <Globe className="w-3.5 h-3.5 text-[var(--primary-text)]" />
+                ) : (
+                  <Lock className="w-3.5 h-3.5 text-[var(--text-3)]" />
+                ),
               }))}
               aria-label="选择分析空间"
             />

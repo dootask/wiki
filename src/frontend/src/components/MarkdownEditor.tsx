@@ -1,7 +1,9 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   AlertTriangle,
   CheckSquare,
+  ChevronDown,
+  ChevronUp,
   Code2,
   Columns2,
   Eye,
@@ -16,6 +18,7 @@ import {
   Pencil,
   Save,
   Send,
+  SlidersHorizontal,
   Table2,
   UserCheck,
   X,
@@ -30,6 +33,7 @@ import type { DocStatus, WikiDocDetail, WikiDocSummary } from '@/lib/types'
 interface SlashItem {
   id: string
   label: string
+  shortLabel: string
   hint: string
   snippet: string
   Icon: React.ComponentType<{ className?: string }>
@@ -39,6 +43,7 @@ const SLASH_COMMANDS: Array<SlashItem> = [
   {
     id: 'h2',
     label: '二级标题',
+    shortLabel: 'H2',
     hint: '## 章节标题',
     snippet: '## 章节标题\n\n',
     Icon: Heading2,
@@ -46,6 +51,7 @@ const SLASH_COMMANDS: Array<SlashItem> = [
   {
     id: 'h3',
     label: '三级标题',
+    shortLabel: 'H3',
     hint: '### 小节标题',
     snippet: '### 小节标题\n\n',
     Icon: Heading3,
@@ -53,6 +59,7 @@ const SLASH_COMMANDS: Array<SlashItem> = [
   {
     id: 'table',
     label: 'Markdown 表格',
+    shortLabel: '表格',
     hint: '三列标准表格',
     snippet:
       '| 列名 A | 列名 B | 说明 |\n| --- | --- | --- |\n| 示例 1 | 内容 1 | 备注 |\n| 示例 2 | 内容 2 | 备注 |\n\n',
@@ -61,6 +68,7 @@ const SLASH_COMMANDS: Array<SlashItem> = [
   {
     id: 'checklist',
     label: '任务清单',
+    shortLabel: '清单',
     hint: '- [ ] 待办事项',
     snippet: '- [ ] 待办事项 1\n- [ ] 待办事项 2\n- [x] 已完成事项\n\n',
     Icon: CheckSquare,
@@ -68,6 +76,7 @@ const SLASH_COMMANDS: Array<SlashItem> = [
   {
     id: 'callout-info',
     label: '提示块（Info）',
+    shortLabel: '信息块',
     hint: '蓝色背景说明',
     snippet: ':::info\n在此输入补充信息说明。\n:::\n\n',
     Icon: Info,
@@ -75,6 +84,7 @@ const SLASH_COMMANDS: Array<SlashItem> = [
   {
     id: 'callout-tip',
     label: '技巧块（Tip）',
+    shortLabel: '技巧块',
     hint: '主题绿最佳实践',
     snippet: ':::tip\n在此输入推荐做法与技巧。\n:::\n\n',
     Icon: Lightbulb,
@@ -82,6 +92,7 @@ const SLASH_COMMANDS: Array<SlashItem> = [
   {
     id: 'callout-warning',
     label: '注意块（Warning）',
+    shortLabel: '注意块',
     hint: '琥珀色注意事项',
     snippet: ':::warning\n在此输入需要特别留意的变更影响。\n:::\n\n',
     Icon: AlertTriangle,
@@ -89,6 +100,7 @@ const SLASH_COMMANDS: Array<SlashItem> = [
   {
     id: 'callout-danger',
     label: '风险块（Danger）',
+    shortLabel: '风险块',
     hint: '红色高危告警',
     snippet: ':::danger\n在此输入不可逆操作或封网红线提醒。\n:::\n\n',
     Icon: OctagonAlert,
@@ -96,6 +108,7 @@ const SLASH_COMMANDS: Array<SlashItem> = [
   {
     id: 'code',
     label: '代码块',
+    shortLabel: '代码块',
     hint: '```bash',
     snippet: '```bash\n# 在此输入命令或代码片段\necho "hello wiki"\n```\n\n',
     Icon: Code2,
@@ -103,6 +116,7 @@ const SLASH_COMMANDS: Array<SlashItem> = [
   {
     id: 'hr',
     label: '分割线',
+    shortLabel: '分割线',
     hint: '---',
     snippet: '\n---\n\n',
     Icon: Minus,
@@ -157,6 +171,7 @@ export function MarkdownEditor({
   const [ownerAvatar, setOwnerAvatar] = useState('')
   const [changeNote, setChangeNote] = useState('')
   const [paneMode, setPaneMode] = useState<EditorPaneMode>('split')
+  const [showMoreMeta, setShowMoreMeta] = useState(false)
   const [uploading, setUploading] = useState(false)
 
   // Slash command state
@@ -165,8 +180,22 @@ export function MarkdownEditor({
   const [slashQuery, setSlashQuery] = useState('')
   const [slashIdx, setSlashIdx] = useState(0)
 
+  const titleInputRef = useRef<HTMLInputElement | null>(null)
   const textareaRef = useRef<HTMLTextAreaElement | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
+
+  // 进入编辑模式时自动聚焦标题或正文输入区
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      if (!doc.title || doc.title === '未命名文档') {
+        titleInputRef.current?.focus()
+        titleInputRef.current?.select()
+      } else {
+        textareaRef.current?.focus()
+      }
+    })
+    return () => window.cancelAnimationFrame(raf)
+  }, [doc.id, doc.title])
 
   const filteredSlash = SLASH_COMMANDS.filter((item) => {
     const q = slashQuery.trim().toLowerCase()
@@ -381,6 +410,7 @@ export function MarkdownEditor({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
           <div className="md:col-span-2">
             <input
+              ref={titleInputRef}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="输入文档标题..."
@@ -404,7 +434,8 @@ export function MarkdownEditor({
           className="wiki-input !text-xs"
         />
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 items-end">
+        {/* 主属性行：清晰 3 列布局（文档状态 / 父级文档 / 维护人），绝不拥挤截断 */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
           <div className="min-w-0">
             <div className="text-[11px] text-[var(--text-3)] mb-1">文档状态</div>
             <AppSelect
@@ -428,30 +459,6 @@ export function MarkdownEditor({
             />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] text-[var(--text-3)] mb-1">保鲜复核周期</div>
-            <AppSelect
-              value={reviewCycleDays}
-              onValueChange={setReviewCycleDays}
-              options={[
-                { value: '0', label: '不设保鲜期' },
-                { value: '30', label: '每 30 天复核' },
-                { value: '90', label: '每 90 天复核' },
-                { value: '180', label: '每 180 天复核' },
-                { value: '365', label: '每 365 天复核' },
-              ]}
-              aria-label="保鲜复核周期"
-            />
-          </div>
-          <div className="min-w-0">
-            <div className="text-[11px] text-[var(--text-3)] mb-1">指定复核日期</div>
-            <input
-              type="date"
-              value={reviewDueAt}
-              onChange={(e) => setReviewDueAt(e.target.value)}
-              className="wiki-input !text-xs"
-            />
-          </div>
-          <div className="min-w-0">
             <div className="text-[11px] text-[var(--text-3)] mb-1">文档维护人</div>
             <button
               type="button"
@@ -470,25 +477,86 @@ export function MarkdownEditor({
               <UserCheck className="w-3.5 h-3.5 text-[var(--text-3)] shrink-0" />
             </button>
           </div>
-          <div className="min-w-0 flex items-center justify-between gap-2 h-10 md:h-8 px-2.5 rounded-[10px] md:rounded-lg bg-[var(--fill)]">
-            <span className="text-xs text-[var(--text)] whitespace-nowrap">
-              必读签收
-            </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={requireAck}
-              onClick={() => setRequireAck((v) => !v)}
-              className="wiki-switch"
-            />
-          </div>
+        </div>
+
+        {/* 可展开更多属性（保鲜复核周期 / 指定日期 / 必读签收） */}
+        <div className="pt-0.5">
+          <button
+            type="button"
+            onClick={() => setShowMoreMeta((v) => !v)}
+            className="inline-flex items-center gap-1.5 text-xs text-[var(--text-2)] hover:text-[var(--text)] transition-colors"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--text-3)]" />
+            <span>更多属性（保鲜复核 / 必读签收）</span>
+            {(Number(reviewCycleDays) > 0 || reviewDueAt || requireAck) && (
+              <span className="px-1.5 py-0.5 rounded-full bg-[var(--primary-soft)] text-[var(--primary-text)] text-[10px] font-medium">
+                {[
+                  Number(reviewCycleDays) > 0 ? `${reviewCycleDays}天复核` : '',
+                  reviewDueAt ? `到期 ${reviewDueAt}` : '',
+                  requireAck ? '必读签收' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </span>
+            )}
+            {showMoreMeta ? (
+              <ChevronUp className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" />
+            )}
+          </button>
+
+          {showMoreMeta && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end mt-2.5 pt-2.5 border-t border-[var(--separator)]">
+              <div className="min-w-0">
+                <div className="text-[11px] text-[var(--text-3)] mb-1">
+                  保鲜复核周期
+                </div>
+                <AppSelect
+                  value={reviewCycleDays}
+                  onValueChange={setReviewCycleDays}
+                  options={[
+                    { value: '0', label: '不设保鲜期' },
+                    { value: '30', label: '每 30 天复核' },
+                    { value: '90', label: '每 90 天复核' },
+                    { value: '180', label: '每 180 天复核' },
+                    { value: '365', label: '每 365 天复核' },
+                  ]}
+                  aria-label="保鲜复核周期"
+                />
+              </div>
+              <div className="min-w-0">
+                <div className="text-[11px] text-[var(--text-3)] mb-1">
+                  指定复核日期
+                </div>
+                <input
+                  type="date"
+                  value={reviewDueAt}
+                  onChange={(e) => setReviewDueAt(e.target.value)}
+                  className="wiki-input !text-xs"
+                />
+              </div>
+              <div className="min-w-0 flex items-center justify-between gap-2 h-10 md:h-8 px-2.5 rounded-[10px] md:rounded-lg bg-[var(--fill)]">
+                <span className="text-xs text-[var(--text)] whitespace-nowrap">
+                  开启必读签收
+                </span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={requireAck}
+                  onClick={() => setRequireAck((v) => !v)}
+                  className="wiki-switch"
+                />
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Formatting Toolbar */}
+      {/* Formatting Toolbar: flex-wrap 保证所有快捷块（含风险块、代码块、上传图片）完整露出不被右侧裁切 */}
       {paneMode !== 'preview' && (
-        <div className="flex items-center gap-1 px-4 md:px-6 py-2 border-b border-[var(--separator)] bg-[var(--block)] overflow-x-auto shrink-0">
-          {SLASH_COMMANDS.slice(0, 8).map((cmd) => {
+        <div className="flex flex-wrap items-center gap-1 px-4 md:px-6 py-2 border-b border-[var(--separator)] bg-[var(--block)] shrink-0">
+          {SLASH_COMMANDS.map((cmd) => {
             const Icon = cmd.Icon
             return (
               <button
@@ -499,11 +567,11 @@ export function MarkdownEditor({
                 title={cmd.label}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden sm:inline">{cmd.label}</span>
+                <span>{cmd.shortLabel}</span>
               </button>
             )
           })}
-          <div className="w-px h-4 bg-[var(--separator)] mx-1 shrink-0" />
+          <div className="w-px h-4 bg-[var(--separator)] mx-1 shrink-0 hidden sm:block" />
           <input
             ref={fileInputRef}
             type="file"
@@ -526,10 +594,10 @@ export function MarkdownEditor({
             ) : (
               <ImagePlus className="w-3.5 h-3.5" />
             )}
-            <span>上传图片（支持 Ctrl+V 粘贴截图）</span>
+            <span>上传图片</span>
           </button>
-          <span className="ml-auto text-[11px] text-[var(--text-3)] whitespace-nowrap hidden lg:inline">
-            输入 <code className="wiki-md-code">/</code> 唤起快捷命令菜单
+          <span className="ml-auto text-[11px] text-[var(--text-3)] whitespace-nowrap hidden xl:inline">
+            输入 <code className="wiki-md-code">/</code> 唤起命令 · 支持 Ctrl+V 粘贴截图
           </span>
         </div>
       )}

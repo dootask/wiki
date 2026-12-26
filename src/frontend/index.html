@@ -23,8 +23,12 @@
           var root = document.documentElement;
           root.classList.remove('light', 'dark', 'wiki-embed');
           root.classList.add(resolved);
-          if (isEmbed) root.classList.add('wiki-embed');
-          root.style.colorScheme = resolved;
+          if (isEmbed) {
+            root.classList.add('wiki-embed');
+            root.style.colorScheme = 'normal';
+          } else {
+            root.style.colorScheme = resolved;
+          }
         } catch (e) {}
       })();
     </script>
@@ -36,8 +40,11 @@
         background-color: #0f0f11;
       }
       html.wiki-embed,
-      html.wiki-embed body {
+      html.wiki-embed body,
+      html.wiki-embed #root {
         background: transparent !important;
+        background-color: transparent !important;
+        color-scheme: normal !important;
       }
       html.wiki-embed #wiki-boot-skeleton {
         display: none;

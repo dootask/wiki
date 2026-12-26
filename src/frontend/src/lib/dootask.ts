@@ -63,7 +63,9 @@ export function applyDocumentTheme(theme: string): ThemeMode {
     const root = document.documentElement
     root.classList.toggle('dark', resolved === 'dark')
     root.classList.toggle('light', resolved === 'light')
-    root.style.colorScheme = resolved
+    root.style.colorScheme = root.classList.contains('wiki-embed')
+      ? 'normal'
+      : resolved
   }
   return resolved
 }

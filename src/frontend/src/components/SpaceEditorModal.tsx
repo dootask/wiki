@@ -1,5 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Building2, Globe, Layers, UserPlus, X } from 'lucide-react'
+import {
+  BookOpen,
+  Briefcase,
+  Building2,
+  Globe,
+  Layers,
+  LifeBuoy,
+  ShieldCheck,
+  Sparkles,
+  UserPlus,
+  X,
+} from 'lucide-react'
 import { AppSelect } from '@/components/AppSelect'
 import { UserAvatar } from '@/components/UserAvatar'
 import { createSpace, fetchDepartments, updateSpace } from '@/lib/api'
@@ -25,11 +36,31 @@ interface SpaceEditorModalProps {
 }
 
 const ICON_OPTIONS = [
-  { value: 'book-open', label: '知识手册（book-open）' },
-  { value: 'shield-check', label: '研发 SOP（shield-check）' },
-  { value: 'sparkles', label: '产品中心（sparkles）' },
-  { value: 'briefcase', label: '团队规章（briefcase）' },
-  { value: 'life-buoy', label: '客户支持（life-buoy）' },
+  {
+    value: 'book-open',
+    label: '知识手册',
+    icon: <BookOpen className="w-3.5 h-3.5 text-[var(--primary-text)]" />,
+  },
+  {
+    value: 'shield-check',
+    label: '研发 SOP',
+    icon: <ShieldCheck className="w-3.5 h-3.5 text-[var(--primary-text)]" />,
+  },
+  {
+    value: 'sparkles',
+    label: '产品中心',
+    icon: <Sparkles className="w-3.5 h-3.5 text-[var(--primary-text)]" />,
+  },
+  {
+    value: 'briefcase',
+    label: '团队规章',
+    icon: <Briefcase className="w-3.5 h-3.5 text-[var(--primary-text)]" />,
+  },
+  {
+    value: 'life-buoy',
+    label: '客户支持',
+    icon: <LifeBuoy className="w-3.5 h-3.5 text-[var(--primary-text)]" />,
+  },
 ]
 
 export function SpaceEditorModal({

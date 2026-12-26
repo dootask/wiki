@@ -234,7 +234,12 @@ export function DocTreeSidebar({
               onValueChange={onSelectSpace}
               options={spaces.map((sp) => ({
                 value: sp.id,
-                label: `${sp.isPublic ? '🌐 ' : ''}${sp.name}`,
+                label: sp.name,
+                icon: sp.isPublic ? (
+                  <Globe className="w-3.5 h-3.5 text-[var(--primary-text)]" />
+                ) : (
+                  <Lock className="w-3.5 h-3.5 text-[var(--text-3)]" />
+                ),
               }))}
               placeholder="选择知识空间"
               aria-label="切换知识空间"

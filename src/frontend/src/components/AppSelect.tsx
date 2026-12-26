@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { Select as RadixSelect } from 'radix-ui'
 import { overlayCollisionPadding } from '@/lib/host-layout'
@@ -7,6 +8,7 @@ const EMPTY_SENTINEL = '__wiki_empty__'
 export interface SelectOption {
   value: string
   label: string
+  icon?: ReactNode
 }
 
 export interface AppSelectProps {
@@ -38,6 +40,7 @@ export function AppSelect({
   'aria-label': ariaLabel,
 }: AppSelectProps) {
   const safeValue = value === '' ? EMPTY_SENTINEL : value
+  const selectedOpt = options.find((o) => o.value === value)
 
   const triggerClass =
     variant === 'pill'
@@ -57,8 +60,15 @@ export function AppSelect({
         aria-label={ariaLabel}
         className={`${triggerClass} ${className}`}
       >
-        <span className="truncate text-left">
-          <RadixSelect.Value placeholder={placeholder} />
+        <span className="inline-flex items-center gap-1.5 min-w-0 flex-1 truncate text-left">
+          {selectedOpt?.icon && (
+            <span className="shrink-0 inline-flex items-center">
+              {selectedOpt.icon}
+            </span>
+          )}
+          <span className="truncate">
+            <RadixSelect.Value placeholder={placeholder} />
+          </span>
         </span>
         <RadixSelect.Icon className="shrink-0 text-[var(--text-3)]">
           <ChevronDown className="h-3.5 w-3.5" />
@@ -80,13 +90,18 @@ export function AppSelect({
                 <RadixSelect.Item
                   key={itemVal}
                   value={itemVal}
-                  className="relative flex cursor-pointer select-none items-center rounded-lg py-1.5 pr-3 pl-7 text-[13px] outline-none transition-colors data-[highlighted]:bg-[var(--fill-hover)] data-[state=checked]:font-medium data-[state=checked]:text-[var(--primary-text)]"
+                  className="relative flex cursor-pointer select-none items-center gap-1.5 rounded-lg py-1.5 pr-3 pl-7 text-[13px] outline-none transition-colors data-[highlighted]:bg-[var(--fill-hover)] data-[state=checked]:font-medium data-[state=checked]:text-[var(--primary-text)]"
                 >
                   <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
                     <RadixSelect.ItemIndicator>
                       <Check className="h-3.5 w-3.5 text-[var(--primary-text)]" />
                     </RadixSelect.ItemIndicator>
                   </span>
+                  {opt.icon && (
+                    <span className="shrink-0 inline-flex items-center">
+                      {opt.icon}
+                    </span>
+                  )}
                   <RadixSelect.ItemText>{opt.label}</RadixSelect.ItemText>
                 </RadixSelect.Item>
               )

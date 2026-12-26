@@ -1,5 +1,33 @@
 import { useState } from 'react'
-import { FilePlus2, Sparkles, X } from 'lucide-react'
+import {
+  AlertTriangle,
+  Code2,
+  Compass,
+  FilePlus2,
+  FileText,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  X,
+} from 'lucide-react'
+
+function TemplateIcon({ id }: { id: string }) {
+  const cls = 'w-4 h-4 text-[var(--primary-text)] shrink-0'
+  switch (id) {
+    case 'sop':
+      return <ShieldCheck className={cls} />
+    case 'meeting':
+      return <Users className={cls} />
+    case 'api':
+      return <Code2 className={cls} />
+    case 'onboarding':
+      return <Compass className={cls} />
+    case 'postmortem':
+      return <AlertTriangle className={cls} />
+    default:
+      return <FileText className={cls} />
+  }
+}
 import { useBackLayer } from '@/lib/back-intercept'
 import { DOC_TEMPLATES, type DocTemplate } from '@/lib/templates'
 import { useAnimatedPresence } from '@/lib/use-animated-presence'
@@ -99,8 +127,9 @@ export function TemplatePickerModal({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[13.5px] font-semibold truncate">
-                      {tpl.name}
+                    <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold truncate">
+                      <TemplateIcon id={tpl.id} />
+                      <span className="truncate">{tpl.name}</span>
                     </span>
                     <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[var(--block)] text-[var(--primary-text)] font-medium whitespace-nowrap shrink-0">
                       {tpl.badge}

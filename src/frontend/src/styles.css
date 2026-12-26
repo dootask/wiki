@@ -226,6 +226,19 @@
     color: var(--text);
     -webkit-font-smoothing: antialiased;
   }
+  /* 透明 iframe 嵌入模式：强制 color-scheme: normal 与透明画布，防止浏览器因宿主与 iframe color-scheme 不一致绘制不透明底色 */
+  html.wiki-embed,
+  html.wiki-embed.light,
+  html.wiki-embed.dark {
+    color-scheme: normal !important;
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+  html.wiki-embed body,
+  html.wiki-embed #root {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
   button {
     cursor: pointer;
   }

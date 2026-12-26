@@ -43,7 +43,7 @@ export function buildEmbedUrl(
   return `${base}?${params.toString()}`
 }
 
-/** 生成标准 iframe 嵌入 HTML 代码 */
+/** 生成标准 iframe 嵌入 HTML 代码（透明融入任意浅色/深色宿主页面） */
 export function buildEmbedIframeCode(
   origin: string,
   spaceSlug: string,
@@ -51,11 +51,7 @@ export function buildEmbedIframeCode(
   options?: EmbedOptions,
 ): string {
   const src = buildEmbedUrl(origin, spaceSlug, docSlug, options)
-  const scheme =
-    options?.theme === 'dark' || options?.theme === 'light'
-      ? `color-scheme:${options.theme};`
-      : ''
-  return `<iframe src="${src}" width="100%" height="720" frameborder="0" style="border:0;border-radius:12px;background:transparent;${scheme}"></iframe>`
+  return `<iframe src="${src}" width="100%" height="720" frameborder="0" allowtransparency="true" style="border:0;border-radius:12px;background:transparent;"></iframe>`
 }
 
 /** 解析公开页 URL 查询参数 */

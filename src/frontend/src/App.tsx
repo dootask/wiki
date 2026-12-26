@@ -1,4 +1,12 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {
   Activity,
   AlertCircle,
@@ -130,6 +138,7 @@ function InternalWikiApp() {
   const [templateModalOpen, setTemplateModalOpen] = useState(false)
   const [newDocParentId, setNewDocParentId] = useState<string | null>(null)
   const [creatingDoc, setCreatingDoc] = useState(false)
+  const pendingEditDocIdRef = useRef<string | null>(null)
 
   const activeSpace = useMemo(
     () => spaces.find((s) => s.id === activeSpaceId) ?? null,
@@ -291,6 +300,11 @@ function InternalWikiApp() {
       setActiveDoc(null)
       return
     }
+    if (pendingEditDocIdRef.current === activeDocId) {
+      pendingEditDocIdRef.current = null
+      setEditingMode(true)
+      return
+    }
     setEditingMode(false)
     void refreshDocDetail(activeDocId)
   }, [activeDocId, refreshDocDetail])
@@ -315,6 +329,7 @@ function InternalWikiApp() {
       setTemplateModalOpen(false)
       const listRes = await fetchSpaceDocs(activeSpaceId)
       setDocs(listRes.docs)
+      pendingEditDocIdRef.current = res.doc.id
       setActiveDocId(res.doc.id)
       setActiveDoc(res.doc)
       setAcks([])
@@ -603,8 +618,8 @@ function InternalWikiApp() {
         >
           <Search className="w-3.5 h-3.5 shrink-0" />
           <span className="hidden sm:inline">{t.searchShortcut}</span>
-          <kbd className="hidden lg:inline text-[10px] px-1 py-0.5 rounded bg-[var(--block)] text-[var(--text-3)] font-mono">
-            ⌘K
+          <kbd className="hidden lg:inline text-[10px] px-1.5 py-0.5 rounded bg-[var(--block)] text-[var(--text-3)] font-mono">
+            Ctrl K
           </kbd>
         </button>
 
@@ -724,7 +739,7 @@ function InternalWikiApp() {
           /* Documents Tab: Sidebar Tree + Reader/Editor + Floating TOC */
           <div className="flex-1 min-h-0 flex gap-4 items-stretch">
             {/* Desktop Sidebar */}
-            <aside className="hidden md:flex flex-col w-68 shrink-0 rounded-2xl bg-[var(--block)] border border-[var(--separator)] overflow-hidden max-h-[calc(100vh-5.5rem)] sticky top-4 wiki-no-print">
+            <aside className="hidden md:flex flex-col w-60 xl:w-68 shrink-0 rounded-2xl bg-[var(--block)] border border-[var(--separator)] overflow-hidden max-h-[calc(100vh-5.5rem)] sticky top-4 wiki-no-print">
               <DocTreeSidebar
                 spaces={spaces}
                 activeSpace={activeSpace}
@@ -1186,9 +1201,9 @@ function InternalWikiApp() {
               )}
             </section>
 
-            {/* Right Floating TOC Outline (Desktop xl+) */}
+            {/* Right Floating TOC Outline (Desktop lg+，兼容 1440×900 DooTask 宿主 1185px iframe 视口) */}
             {!editingMode && toc.length > 0 && (
-              <aside className="hidden xl:block w-52 shrink-0 sticky top-4 rounded-2xl bg-[var(--block)] p-3.5 border border-[var(--separator)] max-h-[calc(100vh-5.5rem)] overflow-y-auto wiki-no-print">
+              <aside className="hidden lg:block w-48 xl:w-52 shrink-0 sticky top-4 rounded-2xl bg-[var(--block)] p-3.5 border border-[var(--separator)] max-h-[calc(100vh-5.5rem)] overflow-y-auto wiki-no-print">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-2)] mb-2">
                   <ListTree className="w-3.5 h-3.5" />
                   <span>目录大纲</span>

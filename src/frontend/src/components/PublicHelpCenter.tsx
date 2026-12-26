@@ -292,8 +292,11 @@ export default function PublicHelpCenter({
     return (
       <div
         ref={rootRef}
-        className={`min-h-[360px] flex flex-col items-center justify-center p-8 text-center ${
-          embedParams.embed ? 'bg-transparent' : 'min-h-screen bg-[var(--canvas)]'
+        style={embedParams.embed ? { backgroundColor: 'transparent' } : undefined}
+        className={`flex flex-col items-center justify-center p-8 text-center ${
+          embedParams.embed
+            ? 'min-h-[320px] bg-transparent'
+            : 'min-h-screen bg-[var(--canvas)]'
         }`}
       >
         <div className="w-12 h-12 rounded-2xl bg-[var(--primary-soft)] flex items-center justify-center mb-3">
@@ -310,9 +313,12 @@ export default function PublicHelpCenter({
   return (
     <div
       ref={rootRef}
-      className={`min-h-screen flex flex-col ${
-        embedParams.embed ? 'bg-transparent min-h-0' : 'bg-[var(--canvas)]'
-      }`}
+      style={embedParams.embed ? { backgroundColor: 'transparent' } : undefined}
+      className={
+        embedParams.embed
+          ? 'flex flex-col bg-transparent'
+          : 'min-h-screen flex flex-col bg-[var(--canvas)]'
+      }
     >
       {/* Public Header (hidden when hideHeader=1) */}
       {!embedParams.hideHeader && (
@@ -431,9 +437,9 @@ export default function PublicHelpCenter({
       )}
 
       {/* Body Layout */}
-      <div className="flex-1 w-full px-4 md:px-6 py-4 md:py-5 flex gap-5 items-start">
+      <div className="flex-1 w-full px-4 md:px-6 py-4 md:py-5 flex gap-4 lg:gap-5 items-start">
         {/* Desktop Left Sidebar */}
-        <aside className="hidden md:block w-64 shrink-0 sticky top-20 rounded-2xl bg-[var(--block)] p-3 border border-[var(--separator)] max-h-[calc(100vh-6rem)] overflow-y-auto">
+        <aside className="hidden md:block w-60 xl:w-64 shrink-0 sticky top-20 rounded-2xl bg-[var(--block)] p-3 border border-[var(--separator)] max-h-[calc(100vh-6rem)] overflow-y-auto">
           <div className="px-2 pb-2 mb-1.5 border-b border-[var(--separator)] text-xs font-semibold text-[var(--text-2)]">
             文档目录（{navDocs.length}）
           </div>
@@ -584,7 +590,7 @@ export default function PublicHelpCenter({
 
         {/* Right Floating TOC */}
         {toc.length > 0 && (
-          <aside className="hidden xl:block w-52 shrink-0 sticky top-20 rounded-2xl bg-[var(--block)] p-3.5 border border-[var(--separator)] max-h-[calc(100vh-6rem)] overflow-y-auto">
+          <aside className="hidden lg:block w-48 xl:w-52 shrink-0 sticky top-20 rounded-2xl bg-[var(--block)] p-3.5 border border-[var(--separator)] max-h-[calc(100vh-6rem)] overflow-y-auto">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-2)] mb-2">
               <ListTree className="w-3.5 h-3.5" />
               <span>本文大纲</span>
