@@ -1,5 +1,3 @@
-# Changelog
-
 ## 0.1.0
 
 - Initial release of **DooTask Wiki & Help Center (`wiki`)** built on MoonBit 1.0 Native + SQLite WAL + React 19 Vite SPA.

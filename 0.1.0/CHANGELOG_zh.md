@@ -1,5 +1,3 @@
-# 更新日志
-
 ## 0.1.0
 
 - 首次发布 **DooTask 团队知识库与对外帮助中心（`wiki`）**，采用 100% MoonBit 1.0 Native 单二进制后端 + SQLite WAL + React 19 Vite SPA。
