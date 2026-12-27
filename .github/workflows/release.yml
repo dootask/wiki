@@ -58,6 +58,10 @@ jobs:
           fi
           stage="$(mktemp -d)"
           cp -a config.yml logo.* README*.md "$version" "$stage/"
+          if [ -f docs/preview.png ]; then
+            mkdir -p "$stage/docs"
+            cp -a docs/preview.png "$stage/docs/"
+          fi
           python3 - "$stage" <<'PY'
           import glob, os, re, sys
           for fp in glob.glob(os.path.join(sys.argv[1], "README*.md")):
