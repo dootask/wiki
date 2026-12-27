@@ -2,8 +2,8 @@ name:
   en: Wiki & Help Center
   zh: 团队知识库与帮助中心
 description:
-  en: Structured team wiki and public help center with nested docs, version diffs, full-text search, and feedback.
-  zh: 团队知识库与对外帮助中心，支持树形文档、版本对比、全文检索与分享。
+  en: Keep team docs in page trees, roll back edits, and publish public help centers while drafts stay private.
+  zh: 树形目录管文档，改动可对比回滚，挑出空间做公开帮助中心，草稿绝不外泄。
 author: kuaifan
 website: https://www.dootask.com/
 github: https://github.com/dootask/wiki

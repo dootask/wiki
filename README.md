@@ -1,6 +1,6 @@
 # Team Wiki & Help Center
 
-Centralize internal SOPs, playbooks, and product docs—and publish selected spaces as a clean external help center.
+Keep handbooks, team guides, and onboarding docs out of buried chat threads. Organize pages in clear nested trees with automatic version history and rollback—and publish chosen spaces as a customer help center where internal drafts and comments never leak.
 
 <!-- github-only-start -->
 <picture>
@@ -11,23 +11,23 @@ Centralize internal SOPs, playbooks, and product docs—and publish selected spa
 
 ## Key Features
 
-- **Multi-Space Nested Docs**: Organize knowledge into spaces with multi-level page trees and clean navigation.
-- **Rich Editing & Version Diff**: Edit cleanly with automatic snapshots, side-by-side version comparison, and one-click restore.
-- **Instant Full-Text Search**: Find titles and body snippets across spaces in seconds.
-- **Public Help Center**: Publish any space as a login-free customer help center or embed it directly inside your product.
-- **Doc Health & Reader Feedback**: Track helpfulness votes, reader comments, and stale pages that need updates.
+- **Spaces with Permissions & Nested Page Trees**: Group knowledge by product, department, or project with open-edit, read-only, or member/department-restricted access. Drag and nest pages to any depth, complete with a floating right-hand outline and next/previous navigation.
+- **Templates, Slash Commands & Direct Screenshot Paste**: Start faster with 5 built-in templates (handbooks, meeting notes, onboarding, postmortems, and more), type `/` to insert tables, callouts, or checklists, and paste screenshots straight from your clipboard.
+- **Automatic Snapshots & Line-by-Line Rollback**: Every save or publish records a snapshot with author and note. Open **Version History** anytime to compare revisions line by line and restore an older copy in one click.
+- **Public Help Center with Strict Draft Isolation**: Toggle public access on a space to generate a login-free customer help center link, QR code, or light/dark website embed. Only published pages appear externally—drafts, private spaces, internal comments, and read-receipt lists stay strictly internal.
+- **Review Reminders, Required Reads & Reader Feedback**: Set review cycles (30/90/180 days) so aging pages flag maintainers before going stale. Track required-read sign-offs for internal policies, collect helpfulness votes and comments from public visitors, turn feedback into DooTask tasks in one click, search across all spaces instantly, and export Excel reports.
 
 ## Ideal For
 
-- Engineering & Product: technical specs, runbooks, and release playbooks
-- Support & Success: public customer help centers and FAQs to deflect repetitive tickets
-- Company-Wide: employee handbooks, SOPs, and onboarding guides
+- Engineering & Product: maintain design docs, release checklists, and postmortems without fear of accidental overwrites
+- Support & Customer Success: turn selected spaces into a self-serve help center where visitor feedback flows straight back to editors
+- Company-Wide Operations: host employee handbooks, policies, and onboarding guides with required-read tracking
 
 ## Quick Start
 
-1. Create a Space, set internal or public visibility, and assign editors.
-2. Write nested pages and review changes anytime with version history and diffing.
-3. Share or embed public help centers and monitor reader feedback in Health & Feedback.
+1. Open **Wiki & Help Center** from DooTask's left **Apps** menu, switch to **Space Management**, click **New Space**, choose internal or public visibility, and set editor permissions.
+2. Create nested pages from the left tree or start from a built-in template, and check **Version History** anytime to review or roll back changes.
+3. For public spaces, open **Share & Embed** to grab your help center link, QR code, or website embed code, and visit **Health & Feedback** to stay on top of stale docs and reader notes.
 
 <!-- github-only-start -->
 ---
