@@ -3,7 +3,10 @@
 沉淀企业 SOP、研发手册与项目资料，同时可将指定空间一键发布为对外产品帮助中心，对内提效、对外减负。
 
 <!-- github-only-start -->
-![团队知识库与对外帮助中心界面预览](docs/preview.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview_dark.png">
+  <img alt="团队知识库与对外帮助中心界面预览" src="docs/preview.png">
+</picture>
 <!-- github-only-end -->
 
 ## 核心功能

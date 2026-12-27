@@ -3,7 +3,10 @@
 Centralize internal SOPs, playbooks, and product docs—and publish selected spaces as a clean external help center.
 
 <!-- github-only-start -->
-![Team Wiki & Help Center Preview](docs/preview.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview_dark.png">
+  <img alt="Team Wiki & Help Center Preview" src="docs/preview.png">
+</picture>
 <!-- github-only-end -->
 
 ## Key Features

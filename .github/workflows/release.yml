@@ -58,10 +58,17 @@ jobs:
           fi
           stage="$(mktemp -d)"
           cp -a config.yml logo.* README*.md "$version" "$stage/"
-          if [ -f docs/preview.png ]; then
+          shopt -s nullglob
+          preview_files=(docs/preview*.png docs/preview*.jpg docs/preview*.jpeg docs/preview*.webp docs/preview*.gif)
+          if [ ${#preview_files[@]} -gt 0 ]; then
             mkdir -p "$stage/docs"
-            cp -a docs/preview.png "$stage/docs/"
+            cp -a "${preview_files[@]}" "$stage/docs/"
           fi
+          for sub in screenshots previews; do
+            if [ -d "$sub" ]; then
+              cp -a "$sub" "$stage/"
+            fi
+          done
           python3 - "$stage" <<'PY'
           import glob, os, re, sys
           for fp in glob.glob(os.path.join(sys.argv[1], "README*.md")):
