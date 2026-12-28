@@ -2068,7 +2068,7 @@ pub fn Store::seed_if_empty(self : Store) -> Unit raise @plugin_kit.ApiFail {
     sp1_stmt.bind(index=4, "面向客户与合作伙伴的公开使用手册、快速上手与常见问题解答。") catch { _ => () }
     sp1_stmt.bind(index=5, "book-open") catch { _ => () }
     sp1_stmt.bind(index=6, "all_write") catch { _ => () }
-    sp1_stmt.bind(index=7, "DooTask 产品帮助中心") catch { _ => () }
+    sp1_stmt.bind(index=7, "产品帮助中心") catch { _ => () }
     sp1_stmt.bind(index=8, "快速了解空间配置、协同文档、公开嵌入与常见问题") catch { _ => () }
     sp1_stmt.bind(index=9, "产品文档团队") catch { _ => () }
     sp1_stmt.bind(index=10, past_15d_iso) catch { _ => () }
@@ -2145,7 +2145,7 @@ pub fn Store::seed_if_empty(self : Store) -> Unit raise @plugin_kit.ApiFail {
 
     // ---- Space 1 Docs (4 published hierarchical + 1 draft) ----
     let doc_h1_md =
-      #|## 欢迎使用 DooTask 团队知识库
+      #|## 欢迎使用团队知识库
       #|
       #|本帮助中心旨在帮助团队与外部客户在 **5 分钟内** 搭建结构化知识体系，支持内部协作沉淀与免登录对外发布。
       #|
@@ -2225,7 +2225,7 @@ pub fn Store::seed_if_empty(self : Store) -> Unit raise @plugin_kit.ApiFail {
       #|```
       #|
       #|:::tip
-      #|嵌入模式下页面背景自动保持透明，并会通过 `window.parent.postMessage` 发送 `{ type: "dootask:wiki:resize", height }` 事件以便宿主自动同步高度。
+      #|嵌入模式下页面背景自动保持透明，并会通过 `window.parent.postMessage` 发送 `{ type: "wiki:resize", height }` 事件以便宿主自动同步高度。
       #|:::
     seed_doc(
       "doc_help_embed", "spc_demo_help", None, "public-help-center", "公开帮助中心与官网嵌入",
@@ -2296,7 +2296,7 @@ pub fn Store::seed_if_empty(self : Store) -> Unit raise @plugin_kit.ApiFail {
     let fb_rows : Array[(String, String, Int32, String, String, String)] = [
       ("fb_demo_1", "doc_help_quickstart", 1, "", "v_001", past_7d_iso),
       ("fb_demo_2", "doc_help_quickstart", 1, "目录结构很清晰，5 分钟就跑通了", "v_002", past_2d_iso),
-      ("fb_demo_3", "doc_help_embed", 0, "希望补充 iframe 接收 dootask:wiki:resize 自动调整高度的完整 JS 监听代码", "v_003", past_2d_iso),
+      ("fb_demo_3", "doc_help_embed", 0, "希望补充 iframe 接收 wiki:resize 自动调整高度的完整 JS 监听代码", "v_003", past_2d_iso),
       ("fb_demo_4", "doc_help_spaces", 1, "", "v_004", now_iso),
       ("fb_demo_5", "doc_help_faq", 0, "建议增加单篇文档导出 PDF 与打印样式的说明", "v_005", now_iso),
     ]
@@ -2398,7 +2398,7 @@ pub fn Store::seed_if_empty(self : Store) -> Unit raise @plugin_kit.ApiFail {
       #|| 影响范围 | 受影响用户数、持续时长、核心报错指标 |
       #|| 完整时间线 | 发现 -> 响应 -> 定位 -> 止血 -> 恢复 |
       #|| 根本原因 | 5 Whys 逐层拆解技术与流程缺陷 |
-      #|| Action Items | 每条改进措施必须明确负责人与 DDL，并一键转 DooTask 任务跟进 |
+      #|| Action Items | 每条改进措施必须明确负责人与 DDL，并一键转任务跟进 |
     seed_doc(
       "doc_sop_postmortem", "spc_demo_sop", None, "incident-postmortem",
       "线上故障应急响应与复盘指南",
@@ -2421,7 +2421,7 @@ pub fn Store::seed_if_empty(self : Store) -> Unit raise @plugin_kit.ApiFail {
       #|## 研发新人入职第一周指南
       #|
       #|欢迎加入研发团队！请按以下清单完成环境搭建：
-      #|- [ ] 开通 Git 仓库、VPN 与 DooTask 研发群权限
+      #|- [ ] 开通 Git 仓库、VPN 与研发沟通群权限
       #|- [ ] 本地跑通首个插件项目单测
     let sop3_v2 =
       #|## 研发新人入职第一周指南
@@ -2429,7 +2429,7 @@ pub fn Store::seed_if_empty(self : Store) -> Unit raise @plugin_kit.ApiFail {
       #|欢迎加入研发团队！为了帮助你平滑度过第一周，请依次完成以下必做清单并点击底部「我已阅读并确认」：
       #|
       #|### Day 1：账号与开发环境
-      #|- [x] 开通企业邮箱、DooTask 研发群与 Git 仓库 SSH 权限
+      #|- [x] 开通企业邮箱、研发沟通群与 Git 仓库 SSH 权限
       #|- [ ] 配置 Node 22 + pnpm 10 + MoonBit 1.0 Native + Docker 本地环境
       #|
       #|### Day 2-3：架构走读与首个 PR

@@ -302,7 +302,7 @@ export function MarkdownEditor({
       setOwnerName(picked[0].nickname)
       setOwnerAvatar(picked[0].avatar || '')
     } else if (picked === null) {
-      await showToast('info', '请在 DooTask 内使用原生选人组件指定维护人')
+      await showToast('info', '请在工作台应用内使用选人组件指定维护人')
     }
   }
 

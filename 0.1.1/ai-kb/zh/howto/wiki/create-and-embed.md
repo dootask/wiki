@@ -13,4 +13,4 @@
 ## 3. 分享二维码与官网 iframe 嵌入
 在已公开空间下点击「分享与嵌入」弹窗：
 - **链接与二维码**：复制 `/apps/wiki/p/:spaceSlug` 链接或下载二维码分享给客户。
-- **官网 iframe 嵌入**：勾选隐藏顶栏（`hideHeader=1`）、选择浅色/深色主题（`theme=dark`）复制嵌入代码，页面会自动通过 `postMessage` 发送 `dootask:wiki:resize` 高度同步事件。
+- **官网 iframe 嵌入**：勾选隐藏顶栏（`hideHeader=1`）、选择浅色/深色主题（`theme=dark`）复制嵌入代码，页面会自动通过 `postMessage` 发送 `wiki:resize` 高度同步事件。

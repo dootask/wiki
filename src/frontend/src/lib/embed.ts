@@ -106,10 +106,9 @@ export function parsePublicRoute(
 export function postWikiResize(height: number): void {
   if (typeof window === 'undefined' || window.parent === window) return
   try {
-    window.parent.postMessage(
-      { type: 'dootask:wiki:resize', height: Math.max(240, Math.ceil(height)) },
-      '*',
-    )
+    const h = Math.max(240, Math.ceil(height))
+    window.parent.postMessage({ type: 'wiki:resize', height: h }, '*')
+    window.parent.postMessage({ type: 'dootask:wiki:resize', height: h }, '*')
   } catch {
     // ignore cross-origin restrictions
   }

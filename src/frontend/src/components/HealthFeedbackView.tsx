@@ -273,7 +273,7 @@ export default function HealthFeedbackView({
                 {data.summary.unresolvedNegative}
               </div>
               <div className="text-[11px] text-[var(--text-3)]">
-                可一键转为 DooTask 改进任务
+                可一键转为改进任务
               </div>
             </div>
           </div>

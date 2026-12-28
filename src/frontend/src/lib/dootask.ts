@@ -391,7 +391,7 @@ export async function createWikiTaskSafe(params: {
 }): Promise<boolean> {
   const tools = await getHostedTools()
   if (!tools) {
-    await showToast('info', '请在 DooTask 主程序内使用一键转任务')
+    await showToast('info', '请在工作台应用内使用一键转任务')
     return false
   }
   try {

@@ -140,7 +140,7 @@ export function SpaceEditorModal({
     if (picked) {
       setAllowedUsers(picked)
     } else if (picked === null) {
-      await showToast('info', '请在 DooTask 内使用原生选人组件添加授权成员')
+      await showToast('info', '请在工作台应用内使用选人组件添加授权成员')
     }
   }
 

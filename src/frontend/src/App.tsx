@@ -694,7 +694,7 @@ function InternalWikiApp() {
             <AlertCircle className="w-8 h-8 text-[var(--danger-text)]" />
             <div className="text-sm font-semibold">{bootError}</div>
             <p className="text-xs text-[var(--text-3)]">
-              请在 DooTask 应用窗口中打开本插件，或刷新页面重试。
+              请在工作台应用窗口中打开本插件，或刷新页面重试。
             </p>
           </div>
         ) : activeTab === 'spaces' ? (
@@ -950,7 +950,7 @@ function InternalWikiApp() {
                           type="button"
                           onClick={handleCreateTask}
                           className="h-9 md:h-8 px-2.5 rounded-[10px] md:rounded-lg bg-[var(--fill-button)] text-xs font-medium inline-flex items-center gap-1.5 wiki-hover-fill whitespace-nowrap shrink-0"
-                          title="将文档转为 DooTask 跟进任务"
+                          title="将文档转为跟进任务"
                         >
                           <ClipboardPlus className="w-3.5 h-3.5" />
                           <span className="hidden sm:inline">转任务</span>

@@ -3,7 +3,7 @@ info:
   title: 团队知识库与对外帮助中心 Wiki
   version: "0.1.0"
   description: >-
-    DooTask「团队知识库与对外帮助中心（wiki）」插件接口规范，供 `doo app call` 与产品内 AI 助手调用。
+    「团队知识库与对外帮助中心（wiki）」插件接口规范，供 `doo app call` 与产品内 AI 助手调用。
 
     后端基于 MoonBit 1.0 Native 单二进制与 SQLite WAL 构建；鉴权说明：主程序会自动注入当前用户的 `Authorization: Bearer <appToken>`，后端据此识别用户身份与多空间权限隔离（仅 `/api/health`、`/api/public/*` 与 60 秒一次性 `/api/downloads/{token}` 为公开免鉴权接口）。
 

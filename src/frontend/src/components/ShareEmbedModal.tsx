@@ -69,7 +69,7 @@ export default function ShareEmbedModal({
   const origin =
     typeof window !== 'undefined'
       ? window.location.origin
-      : 'https://dootask.local'
+      : 'https://example.com'
   const publicUrl = active
     ? buildPublicWikiUrl(origin, active.slug, activeSlug)
     : ''
@@ -319,7 +319,7 @@ export default function ShareEmbedModal({
                 <p className="text-[11px] text-[var(--text-3)] leading-relaxed">
                   嵌入模式保持真透明背景，并通过{' '}
                   <code>postMessage</code> 自动发送{' '}
-                  <code>dootask:wiki:resize</code> 同步高度。
+                  <code>wiki:resize</code> 同步高度。
                 </p>
               </div>
             </div>
